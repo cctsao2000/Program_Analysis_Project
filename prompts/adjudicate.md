@@ -1,8 +1,4 @@
-# LLM adjudication prompt (draft)
-
-Status: draft, 2026-11-18. Not yet run against any model. The prompt,
-the model ID, the temperature, and every raw LLM output must be recorded
-in the artifact repository for the runs that produce reported numbers.
+# LLM adjudication prompt
 
 ## Role of this prompt
 
@@ -19,7 +15,7 @@ baseline verdict (flagged) is kept.
 ## Model settings (to be fixed before the first scored run)
 
 - Provider: SoCLaaS (OpenAI-compatible API). API key **only** from the
-  `SOCLAAS_API_KEY` environment variable. Never commit a key.
+  `SOCLAAS_API_KEY` environment variable. 
 - Model (fixed 2026-11-24, Q4 resolved): **`qwen3-coder-next`** — Qwen 3
   Coder Next 80B A3B, the largest code-specialized chat model on SoCLaaS
   (262k context; input $0.269/MTok, output $1.21/MTok — a ~700-flow batch
@@ -177,7 +173,7 @@ Does NOT count:
 - Passing a single concatenated command string to a shell.
 - HTML/SQL encoding, or quoting that the shell still interprets.
 
-## Failure modes to watch for (to be confirmed empirically)
+## Failure modes to watch for
 
 - The model citing a sanitizer that exists in the file but is not on
   the tainted path (the grounding checker catches wrong lines, not
@@ -187,7 +183,7 @@ Does NOT count:
   flows, or hallucinating line numbers (caught by the checker).
 - JSON format failures: log the raw output verbatim and count them;
   do not silently repair outputs before scoring.
-- Verdict/reasoning mismatch (observed 2026-11-24 on 01878):
+- Verdict/reasoning mismatch:
   the reasoning correctly concluded "no SQL injection vulnerability
   occurs" but the verdict was still "TP" with confidence 1.0.
   Prompt rule 7 (verdict must agree with reasoning) fixed it on
